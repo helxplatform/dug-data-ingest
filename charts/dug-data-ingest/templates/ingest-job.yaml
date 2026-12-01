@@ -1,6 +1,5 @@
 {{- $jobExecutor := .Values.jobExecutor -}}
 {{- $script := .Values.jobExecutor.script | required ".Values.jobExecutor.script is required." -}}
-{{- $lakeFS := .Values.lakeFS -}}
 apiVersion: batch/v1
 kind: CronJob
 metadata:

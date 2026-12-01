@@ -8,12 +8,30 @@ values.yaml files to choose which ingest you want to set up), but in the future 
 
 ## Instructions for installing Helm chart
 
-1. Copy [values-secret.yaml.txt](./charts/dug-data-ingest/values-secret.yaml.txt) to
-   `charts/dug-data-ingest/values-secret.yaml` and add the authentication details for
-   the LakeFS server.
-2. Helm install the chart in `charts/dug-data-ingest` with three values files:
+1. Create the `dug-ingest-secrets` Kubernetes Secret in the namespace you are installing into. The
+   CronJob reads the LakeFS host and login details and the PicSure token from it, and its pods will
+   not start (`CreateContainerConfigError`) if it is missing. Get the LakeFS details from whoever
+   administers the LakeFS server:
+   ```shell
+   read -s "LU?LakeFS username: "; echo
+   read -s "LP?LakeFS password: "; echo
+   read -s "PT?PicSure token (leave empty if not needed): "; echo
+   kubectl -n <namespace> create secret generic dug-ingest-secrets \
+     --from-literal=lakefs-host=http://lakefs.lakefs \
+     --from-literal=lakefs-username="$LU" \
+     --from-literal=lakefs-password="$LP" \
+     --from-literal=picsure-token="$PT"
+   unset LU LP PT
+   ```
+   (The `read -s` lines are zsh; in bash use `read -rsp "LakeFS username: " LU`.) All four keys must
+   exist. `picsure-token` is only used by the BDC ingest, so it can be empty for the HEAL ingest.
+   To rotate the credentials later, delete and re-create the secret (or `kubectl edit` it), then
+   start a new Job; running pods don't pick up changes.
+2. Copy [values-secret.yaml.txt](./charts/dug-data-ingest/values-secret.yaml.txt) to
+   `charts/dug-data-ingest/values-secret.yaml` and fill in the Slack webhook URL (optional).
+3. Helm install the chart in `charts/dug-data-ingest` with three values files:
    1. `values.yaml`, with the default settings.
-   2. `values-secret.yaml`, with the authentication details.
+   2. `values-secret.yaml`, with the Slack webhook URL.
    3. `values/*.yaml` corresponding to the Dug Data Ingest you want to set up, such as
       `values/bdc-ingest.yaml` for the BDC ingest.
 
