@@ -28,7 +28,7 @@ jobExecutor:
     # published from GitHub Releases now (see release-docker-to-renci-containers.yaml),
     # so this must be pinned to a real release tag, not "latest". Bump this after cutting
     # a new release.
-    tag: v0.3.3alpha
+    tag: v0.3.4alpha
     pullPolicy: Always
   restartPolicy: Never
   backoffLimit: 0
