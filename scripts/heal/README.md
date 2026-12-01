@@ -89,7 +89,8 @@ python3 get_heal_studies.py OUTPUT_DIR \
     # or: --cde-lakefs-location lakefs://heal-cdes/main/
     [--lakefs-output lakefs://heal-mds-studies/test/] \
     [--mds-metadata-endpoint https://healdata.org/mds/metadata] \
-    [--research-program-network-endpoint <url>] \
+    --research-program-network-endpoint <url> \
+    # or set HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT; required, no default
     [--research-normalization-csv data/research_program_network_normalization.csv] \
     [--debug]
 ```

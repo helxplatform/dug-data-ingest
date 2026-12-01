@@ -25,6 +25,15 @@ values.yaml files to choose which ingest you want to set up), but in the future 
    ```
    (The `read -s` lines are zsh; in bash use `read -rsp "LakeFS username: " LU`.) All four keys must
    exist. `picsure-token` is only used by the BDC ingest, so it can be empty for the HEAL ingest.
+
+   The HEAL ingest also needs the URL of the research program/network API, kept in the same
+   Secret so it isn't committed to this public repo. Add a fifth `--from-literal` to the command
+   above (get the URL from a teammate):
+   ```shell
+   --from-literal=heal-research-program-network-endpoint='<url>'
+   ```
+   The BDC ingest doesn't use it. If the Secret already exists, add the key with
+   `kubectl -n <namespace> patch secret dug-ingest-secrets --type merge -p '{"stringData":{"heal-research-program-network-endpoint":"<url>"}}'`.
    To rotate the credentials later, delete and re-create the secret (or `kubectl edit` it), then
    start a new Job; running pods don't pick up changes.
 2. Copy [values-secret.yaml.txt](./charts/dug-data-ingest/values-secret.yaml.txt) to

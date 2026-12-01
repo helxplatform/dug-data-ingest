@@ -15,6 +15,9 @@ DATA_DIR=${HEAL_INGEST_DATA_DIR:-/data}
 SCRIPT_DIR=${HEAL_INGEST_SCRIPT_DIR:-heal}
 CDE_LAKEFS_LOCATION=${HEAL_CDE_LAKEFS_LOCATION:-lakefs://heal-cdes/main/}
 LAKEFS_OUTPUT=${HEAL_LAKEFS_OUTPUT:-lakefs://heal-mds-studies/test/}
+# Required, with no default (get_heal_studies.py reads it from this env var). Fail now rather than
+# after the output directory below has been cleared.
+: "${HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT:?HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT must be set}"
 
 # Set up LakeFS environment variables for lakefs_spec
 export LAKEFS_SERVER_ENDPOINT_URL="$LAKEFS_HOST"

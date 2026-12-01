@@ -20,9 +20,6 @@ DEFAULT_MDS_ENDPOINT = 'https://healdata.org/mds/metadata'
 PUBLIC_MDS_ENDPOINT = 'https://healdata.org/portal/discovery'
 MDS_DEFAULT_LIMIT = 10000
 DATA_DICT_GUID_TYPE = 'data_dictionary'
-DEFAULT_RESEARCH_PROGRAM_NETWORK_ENDPOINT = (
-    'https://opzv7se6o6fpwzfpgt4uqne6rm0fnqtu.lambda-url.us-east-1.on.aws/query?name=get_resnet_resprog'
-)
 DEFAULT_RESEARCH_NORMALIZATION_CSV = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 'data/research_program_network_normalization.csv')
 
@@ -654,8 +651,11 @@ def transform_dds_to_dug(vlmd_dds, study_id,
     help='The MDS metadata endpoint to use, e.g. https://healdata.org/mds/metadata')
 @click.option(
     '--research-program-network-endpoint',
-    default=DEFAULT_RESEARCH_PROGRAM_NETWORK_ENDPOINT,
-    help='The API endpoint that maps HDP study IDs to HEAL research programs/networks.')
+    envvar='HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT',
+    required=True,
+    help='The API endpoint that maps HDP study IDs to HEAL research programs/networks. '
+         'No default: it is deployment-specific, so pass it here or set '
+         'HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT.')
 @click.option(
     '--research-normalization-csv',
     default=DEFAULT_RESEARCH_NORMALIZATION_CSV,

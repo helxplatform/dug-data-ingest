@@ -15,3 +15,10 @@ jobExecutor:
       value: lakefs://heal-cdes/main/
     - name: HEAL_LAKEFS_OUTPUT
       value: lakefs://heal-mds-studies/main/
+    # Research program/network API URL. Kept out of the repo: it comes from the `dug-ingest-secrets`
+    # Secret (see the README), so the pod won't start until that key exists.
+    - name: HEAL_RESEARCH_PROGRAM_NETWORK_ENDPOINT
+      valueFrom:
+        secretKeyRef:
+          name: dug-ingest-secrets
+          key: heal-research-program-network-endpoint
