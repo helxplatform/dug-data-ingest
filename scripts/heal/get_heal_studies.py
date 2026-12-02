@@ -252,7 +252,7 @@ def get_cde_mappings_from_lakefs(lakefs_uri: str):
     """Read all .dug.json CDE files from a lakeFS URI and return CDE mappings."""
     # Debug: Print environment variables
     logger.info(f"LAKEFS_SERVER_ENDPOINT_URL: {os.environ.get('LAKEFS_SERVER_ENDPOINT_URL', 'NOT SET')}")
-    logger.info(f"LAKEFS_ACCESS_KEY_ID: {os.environ.get('LAKEFS_ACCESS_KEY_ID', 'NOT SET')}")
+    logger.info(f"LAKEFS_ACCESS_KEY_ID: {'***' if os.environ.get('LAKEFS_ACCESS_KEY_ID') else 'NOT SET'}")
     logger.info(f"LAKEFS_SECRET_ACCESS_KEY: {'***' if os.environ.get('LAKEFS_SECRET_ACCESS_KEY') else 'NOT SET'}")
     
     lakefs = _get_lakefs_filesystem()
