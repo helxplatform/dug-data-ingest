@@ -213,7 +213,8 @@ def get_research_program_network_mappings(endpoint_url: str, normalization_table
     """
     result = requests.get(endpoint_url)
     if not result.ok:
-        raise RuntimeError(f'Could not retrieve research program/network mappings from {endpoint_url}: {result}')
+        # Don't put the URL in messages: it is deployment-specific and kept out of the repo and logs.
+        raise RuntimeError(f'Could not retrieve research program/network mappings from the configured API: {result}')
     raw_mappings = {}
     for row in result.json().get('results', []):
         hdpid = row.get('study_hdp_id')
@@ -238,10 +239,10 @@ def get_research_program_network_mappings(endpoint_url: str, normalization_table
             'research_network': network_name,
             'research_network_tag': _research_tag_value(network_name, network_code) if network_name else None,
         }
-    logger.info(f"Loaded research program/network mappings for {len(mappings)} studies from {endpoint_url}")
+    logger.info(f"Loaded research program/network mappings for {len(mappings)} studies from the configured API")
     if unmapped:
         logger.warning(
-            f"{len(unmapped)} distinct research program/network value(s) from {endpoint_url} have no "
+            f"{len(unmapped)} distinct research program/network value(s) from the configured API have no "
             f"entry in the normalization table and were passed through unchanged: {sorted(unmapped)}"
         )
     return mappings
